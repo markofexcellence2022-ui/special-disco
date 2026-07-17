@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خارطة طريق المطوّر — من الصفر إلى بناء وكلاء الذكاء الاصطناعي</title>
+<meta name="description" content="خارطة طريق تعليمية تفاعلية لتصبح مطورًا قادرًا على بناء أي مشروع تقريبًا: من Python إلى بناء وكلاء الذكاء الاصطناعي.">
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg-card: #161b22;
+    --bg-card-hover: #1c2129;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-soft: rgba(88, 166, 255, 0.15);
+    --success: #3fb950;
+    --success-soft: rgba(63, 185, 80, 0.15);
+    --radius: 14px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Tahoma, "Noto Kufi Arabic", "Noto Sans Arabic", system-ui, sans-serif;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 5rem;
+  }
+
+  /* ===== Header ===== */
+  header {
+    text-align: center;
+    padding: 2.5rem 0 2rem;
+  }
+
+  header .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(88, 166, 255, 0.35);
+    border-radius: 999px;
+    padding: 0.25rem 1rem;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  header h1 {
+    font-size: clamp(1.6rem, 4.5vw, 2.5rem);
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+    background: linear-gradient(90deg, #58a6ff, #bc8cff, #f778ba);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  header p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  /* ===== Progress ===== */
+  .progress-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2.5rem;
+    position: sticky;
+    top: 0.75rem;
+    z-index: 10;
+    backdrop-filter: blur(8px);
+  }
+
+  .progress-panel .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.6rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .progress-panel .label { font-weight: 700; }
+  .progress-panel .count { color: var(--text-muted); font-size: 0.95rem; }
+
+  .progress-bar {
+    height: 10px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-bar .fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #58a6ff, #3fb950);
+    border-radius: 999px;
+    transition: width 0.45s ease;
+  }
+
+  .celebrate {
+    display: none;
+    margin-top: 0.75rem;
+    color: var(--success);
+    font-weight: 700;
+    text-align: center;
+  }
+  .celebrate.show { display: block; }
+
+  /* ===== Timeline ===== */
+  .timeline { position: relative; }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 27px;
+    width: 3px;
+    background: var(--border);
+    border-radius: 3px;
+  }
+
+  .step {
+    position: relative;
+    padding-right: 76px;
+    margin-bottom: 1.75rem;
+  }
+
+  .step-number {
+    position: absolute;
+    right: 0;
+    top: 0.25rem;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    z-index: 1;
+    transition: all 0.3s ease;
+  }
+
+  .step.done .step-number {
+    border-color: var(--success);
+    background: var(--success-soft);
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem 1.5rem;
+    transition: border-color 0.25s ease, background 0.25s ease;
+  }
+
+  .card:hover { background: var(--bg-card-hover); border-color: #444c56; }
+  .step.done .card { border-color: rgba(63, 185, 80, 0.45); }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .card h2 {
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+
+  .card h2 .en { color: var(--accent); }
+
+  .duration {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 0.15rem 0.85rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .card .why {
+    color: var(--text-muted);
+    margin: 0.6rem 0 0.9rem;
+    font-size: 0.98rem;
+  }
+
+  .topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .topic {
+    background: rgba(139, 148, 158, 0.12);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.15rem 0.7rem;
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+
+  .resources { margin-bottom: 1.1rem; font-size: 0.92rem; }
+  .resources strong { color: var(--text); }
+  .resources a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .resources a:hover { text-decoration: underline; }
+
+  .check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    user-select: none;
+    background: rgba(139, 148, 158, 0.08);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.45rem 1rem;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+  }
+
+  .check:hover { border-color: var(--accent); }
+
+  .check input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--success);
+    cursor: pointer;
+  }
+
+  .step.done .check {
+    background: var(--success-soft);
+    border-color: rgba(63, 185, 80, 0.45);
+    color: var(--success);
+    font-weight: 700;
+  }
+
+  /* ===== Footer ===== */
+  .final-note {
+    margin-top: 3rem;
+    background: linear-gradient(135deg, rgba(88, 166, 255, 0.08), rgba(188, 140, 255, 0.08));
+    border: 1px solid rgba(88, 166, 255, 0.3);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    text-align: center;
+  }
+
+  .final-note h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .final-note p { color: var(--text-muted); }
+
+  footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 2.5rem;
+  }
+
+  .reset-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 8px;
+    padding: 0.3rem 0.9rem;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-family: inherit;
+    margin-top: 0.75rem;
+    transition: all 0.2s ease;
+  }
+  .reset-btn:hover { color: var(--text); border-color: var(--text-muted); }
+
+  @media (max-width: 560px) {
+    .timeline::before { right: 19px; }
+    .step { padding-right: 56px; }
+    .step-number { width: 40px; height: 40px; font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <span class="badge">🗺️ خارطة طريق التعلّم</span>
+    <h1>من الصفر إلى بناء وكلاء الذكاء الاصطناعي</h1>
+    <p>إذا كان هدفك أن تصبح مطورًا قادرًا على بناء أي مشروع تقريبًا، فهذا هو المسار المقترح — تعلّم التقنيات بهذا الترتيب، خطوة بخطوة.</p>
+  </header>
+
+  <div class="progress-panel">
+    <div class="row">
+      <span class="label">📈 تقدّمك في المسار</span>
+      <span class="count"><span id="doneCount">0</span> من <span id="totalCount">8</span> مراحل مكتملة</span>
+    </div>
+    <div class="progress-bar"><div class="fill" id="progressFill"></div></div>
+    <div class="celebrate" id="celebrate">🎉 مبروك! أكملت المسار بالكامل — أنت الآن جاهز لبناء أي مشروع تقريبًا!</div>
+  </div>
+
+  <div class="timeline" id="timeline">
+
+    <div class="step" data-step="1">
+      <div class="step-number">🐍</div>
+      <div class="card">
+        <div class="card-header">
+          <h2>1. <span class="en">Python</span> — أساسيات البرمجة</h2>
+          <span class="duration">⏱️ 4–8 أسابيع</span>
+        </div>
+        <p class="why">نقطة البداية المثالية: لغة سهلة القراءة وقوية، تُستخدم في الويب والأتمتة وعلوم البيانات والذكاء الاصطناعي.</p>
+        <div class="topics">
+          <span class="topic">المتغيرات والأنواع</span>
+          <span class="topic">الشروط والحلقات</span>
+          <span class="topic">الدوال</span>
+          <span class="topic">البرمجة الكائنية OOP</span>
+          <span class="topic">التعامل مع الملفات</span>
+          <span class="topic">المكتبات و pip</span>
+        </div>
+        <p class="resources"><strong>مصادر:</strong> <a href="https://docs.python.org/ar/3/tutorial/" target="_blank" rel="noopener">الدليل الرسمي لبايثون</a> · <a href="https://www.w3schools.com/python/" target="_blank" rel="noopener">W3Schools</a></p>
+        <label class="check"><input type="checkbox"> أكملت هذه المرحلة</label>
+      </div>
+    </div>
+
+    <div class="step" data-step="2">
+      <div class="step-number">🔀</div>
+      <div class="card">
+        <div class="card-header">
+          <h2>2. <span class="en">Git</span> و <span class="en">GitHub</span></h2>
+          <span class="duration">⏱️ 1–2 أسبوع</span>
+        </div>
+        <p class="why">لحفظ المشاريع، والتعاون مع الآخرين، ونشر أعمالك — مهارة أساسية لأي مطوّر محترف.</p>
+        <div class="topics">
+          <span class="topic">commit / push / pull</span>
+          <span class="topic">الفروع branches</span>
+          <span class="topic">حل التعارضات</span>
+          <span class="topic">Pull Requests</span>
+          <span class="topic">GitHub Actions (لاحقًا)</span>
+        </div>
+        <p class="resources"><strong>مصادر:</strong> <a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener">كتاب Pro Git</a> · <a href="https://docs.github.com/en/get-started" target="_blank" rel="noopener">دليل GitHub للمبتدئين</a></p>
+        <label class="check"><input type="checkbox"> أكملت هذه المرحلة</label>
+      </div>
+    </div>
+
+    <div class="step" data-step="3">
+      <div class="step-number">🌐</div>
+      <div class="card">
+        <div class="card-header">
+          <h2>3. <span class="en">HTML + CSS + JavaScript</span></h2>
+          <span class="duration">⏱️ 6–10 أسابيع</span>
+        </div>
+        <p class="why">أساسيات الويب الثلاثة: بنية الصفحة، وتنسيقها، وإضافة التفاعل — كل ما تراه في المتصفح مبني عليها.</p>
+        <div class="topics">
+          <span class="topic">عناصر HTML الدلالية</span>
+          <span class="topic">Flexbox و Grid</span>
+          <span class="topic">التصميم المتجاوب</span>
+          <span class="topic">DOM والأحداث</span>
+          <span class="topic">fetch و APIs</span>
+          <span class="topic">ES6+</span>
+        </div>
+        <p class="resources"><strong>مصادر:</strong> <a href="https://developer.mozilla.org/ar/docs/Learn" target="_blank" rel="noopener">MDN Web Docs</a> · <a href="https://www.freecodecamp.org/" target="_blank" rel="noopener">freeCodeCamp</a></p>
+        <label class="check"><input type="checkbox"> أكملت هذه المرحلة</label>
+      </div>
+    </div>
+
+    <div class="step" data-step="4">
+      <div class="step-number">⚛️</div>
+      <div class="card">
+        <div class="card-header">
+          <h2>4. <span class="en">React</span></h2>
+          <span class="duration">⏱️ 4–6 أسابيع</span>
+        </div>
+        <p class="why">أشهر مكتبة لبناء واجهات مستخدم حديثة وتفاعلية، ومطلوبة بكثرة في سوق العمل.</p>
+        <div class="topics">
+          <span class="topic">المكوّنات Components</span>
+          <span class="topic">Props و State</span>
+          <span class="topic">Hooks</span>
+          <span class="topic">React Router</span>
+          <span class="topic">جلب البيانات من API</span>
+        </div>
+        <p class="resources"><strong>مصادر:</strong> <a href="https://react.dev/learn" target="_blank" rel="noopener">توثيق React الرسمي</a></p>
+        <label class="check"><input type="checkbox"> أكملت هذه المرحلة</label>
+      </div>
+    </div>
+
+    <div class="step" data-step="5">
+      <div class="step-number">⚙️</div>
+      <div class="card">
+        <div class="card-header">
+          <h2>5. <span class="en">FastAPI</span> أو <span class="en">Django</span></h2>
+          <span class="duration">⏱️ 4–6 أسابيع</span>
+        </div>
+        <p class="why">بناء الواجهات الخلفية (Backend) بلغة Python: إنشاء APIs، المصادقة، ومنطق التطبيق على الخادم.</p>
+        <div class="topics">
+          <span class="topic">REST APIs</span>
+          <span class="topic">المسارات Routes</span>
+          <span class="topic">التحقق من البيانات</span>
+          <span class="topic">المصادقة Auth</span>
+          <span class="topic">ORM</span>
+        </div>
+        <p class="resources"><strong>مصادر:</strong> <a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener">توثيق FastAPI</a> · <a href="https://docs.djangoproject.com/" target="_blank" rel="noopener">توثيق Django</a></p>
+        <label class="check"><input type="checkbox"> أكملت هذه المرحلة</label>
+      </div>
+    </div>
+
+    <div class="step" data-step="6">
+      <div class="step-number">🗄️</div>
+      <div class="card">
+        <div class="card-header">
+          <h2>6. قواعد البيانات — <span class="en">SQLite</span> ثم <span class="en">PostgreSQL</span></h2>
+          <span class="duration">⏱️ 3–4 أسابيع</span>
+        </div>
+        <p class="why">تخزين البيانات واسترجاعها بكفاءة: ابدأ بـ SQLite للبساطة، ثم انتقل إلى PostgreSQL للمشاريع الحقيقية.</p>
+        <div class="topics">
+          <span class="topic">SQL الأساسية</span>
+          <span class="topic">الجداول والعلاقات</span>
+          <span class="topic">JOIN والاستعلامات</span>
+          <span class="topic">الفهارس Indexes</span>
+          <span class="topic">الربط مع Python</span>
+        </div>
+        <p class="resources"><strong>مصادر:</strong> <a href="https://www.sqlite.org/docs.html" target="_blank" rel="noopener">توثيق SQLite</a> · <a href="https://www.postgresql.org/docs/" target="_blank" rel="noopener">توثيق PostgreSQL</a></p>
+        <label class="check"><input type="checkbox"> أكملت هذه المرحلة</label>
+      </div>
+    </div>
+
+    <div class="step" data-step="7">
+      <div class="step-number">🐳</div>
+      <div class="card">
+        <div class="card-header">
+          <h2>7. <span class="en">Docker</span></h2>
+          <span class="duration">⏱️ 2–3 أسابيع</span>
+        </div>
+        <p class="why">تغليف تطبيقاتك في حاويات تعمل في أي مكان — أساس النشر الحديث والعمل الجماعي.</p>
+        <div class="topics">
+          <span class="topic">Dockerfile</span>
+          <span class="topic">Images و Containers</span>
+          <span class="topic">docker compose</span>
+          <span class="topic">ربط قاعدة البيانات</span>
+          <span class="topic">نشر التطبيق</span>
+        </div>
+        <p class="resources"><strong>مصادر:</strong> <a href="https://docs.docker.com/get-started/" target="_blank" rel="noopener">دليل Docker الرسمي</a></p>
+        <label class="check"><input type="checkbox"> أكملت هذه المرحلة</label>
+      </div>
+    </div>
+
+    <div class="step" data-step="8">
+      <div class="step-number">🤖</div>
+      <div class="card">
+        <div class="card-header">
+          <h2>8. بناء وكلاء الذكاء الاصطناعي — <span class="en">AI Agents</span></h2>
+          <span class="duration">⏱️ مستمر 🚀</span>
+        </div>
+        <p class="why">القمة: استخدام نماذج مثل Claude وواجهات برمجة التطبيقات (APIs) لبناء وكلاء أذكياء يفهمون، ويخططون، وينفذون المهام.</p>
+        <div class="topics">
+          <span class="topic">استدعاء نماذج LLM عبر API</span>
+          <span class="topic">هندسة الأوامر Prompting</span>
+          <span class="topic">استخدام الأدوات Tool Use</span>
+          <span class="topic">RAG والبحث الدلالي</span>
+          <span class="topic">MCP</span>
+          <span class="topic">Agent SDK</span>
+        </div>
+        <p class="resources"><strong>مصادر:</strong> <a href="https://docs.claude.com/" target="_blank" rel="noopener">توثيق Claude API</a> · <a href="https://code.claude.com/docs" target="_blank" rel="noopener">Claude Code و Agent SDK</a></p>
+        <label class="check"><input type="checkbox"> أكملت هذه المرحلة</label>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="final-note">
+    <h3>🌟 النتيجة النهائية</h3>
+    <p>بهذا المسار ستكون قادرًا على إنشاء وكلاء ذكاء اصطناعي، ومواقع، وتطبيقات، وأدوات احترافية — ونشرها للعالم.</p>
+  </div>
+
+  <footer>
+    <div>تقدّمك محفوظ تلقائيًا في متصفحك 💾</div>
+    <button class="reset-btn" id="resetBtn">إعادة تعيين التقدّم</button>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  const STORAGE_KEY = "roadmap-progress-v1";
+  const steps = Array.from(document.querySelectorAll(".step"));
+  const doneCount = document.getElementById("doneCount");
+  const totalCount = document.getElementById("totalCount");
+  const fill = document.getElementById("progressFill");
+  const celebrate = document.getElementById("celebrate");
+  const resetBtn = document.getElementById("resetBtn");
+
+  totalCount.textContent = steps.length;
+
+  function load() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    } catch {
+      return {};
+    }
+  }
+
+  function save(state) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function render(state) {
+    let done = 0;
+    steps.forEach((step) => {
+      const id = step.dataset.step;
+      const checked = Boolean(state[id]);
+      step.classList.toggle("done", checked);
+      step.querySelector("input[type=checkbox]").checked = checked;
+      if (checked) done++;
+    });
+    doneCount.textContent = done;
+    fill.style.width = (done / steps.length) * 100 + "%";
+    celebrate.classList.toggle("show", done === steps.length);
+  }
+
+  let state = load();
+  render(state);
+
+  steps.forEach((step) => {
+    step.querySelector("input[type=checkbox]").addEventListener("change", (e) => {
+      state[step.dataset.step] = e.target.checked;
+      save(state);
+      render(state);
+    });
+  });
+
+  resetBtn.addEventListener("click", () => {
+    if (confirm("هل تريد إعادة تعيين تقدّمك بالكامل؟")) {
+      state = {};
+      save(state);
+      render(state);
+    }
+  });
+})();
+</script>
+</body>
+</html>
