@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>خارطة طريق المطوّر — من الصفر إلى بناء وكلاء الذكاء الاصطناعي</title>
 <meta name="description" content="خارطة طريق تعليمية تفاعلية لتصبح مطورًا قادرًا على بناء أي مشروع تقريبًا: من Python إلى بناء وكلاء الذكاء الاصطناعي.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#0d1117">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="خارطة المطوّر">
 <style>
   :root {
     --bg: #0d1117;
@@ -550,6 +558,12 @@
       render(state);
     }
   });
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
 })();
 </script>
 </body>

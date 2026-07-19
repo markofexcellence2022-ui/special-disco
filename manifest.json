@@ -1,0 +1,21 @@
+{
+  "name": "خارطة طريق المطوّر — من الصفر إلى بناء وكلاء الذكاء الاصطناعي",
+  "short_name": "خارطة المطوّر",
+  "description": "خارطة طريق تعليمية تفاعلية لتصبح مطورًا قادرًا على بناء أي مشروع تقريبًا",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
