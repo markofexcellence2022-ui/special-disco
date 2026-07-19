@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mark of Excellence — غرفة عمليات الإمبراطورية الإعلامية</title>
+<style>
+  :root{
+    --bg:#0b0e14; --panel:#131824; --panel2:#1a2130; --line:#242d40;
+    --gold:#d9b45b; --gold2:#f0d48a; --text:#e8e9ec; --muted:#8b94a7;
+    --green:#4cc38a; --red:#e5687a; --blue:#6aa9ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7;padding:24px 16px 60px}
+  .wrap{max-width:1100px;margin:0 auto}
+  header{text-align:center;padding:28px 16px 20px;border-bottom:1px solid var(--line);margin-bottom:26px}
+  .brand{font-size:13px;letter-spacing:4px;color:var(--gold);text-transform:uppercase}
+  h1{font-size:30px;margin:6px 0 4px;font-weight:800}
+  .sub{color:var(--muted);font-size:14px}
+  .grid{display:grid;gap:16px}
+  @media(min-width:900px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+  h2{font-size:18px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+  h2 .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);display:inline-block}
+  .hint{color:var(--muted);font-size:12.5px;margin-bottom:14px}
+  /* KPI tiles */
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .tile{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .tile .k{font-size:12px;color:var(--muted)}
+  .tile .v{font-size:22px;font-weight:800;color:var(--gold2);margin:2px 0}
+  .tile .t{font-size:11.5px;color:var(--muted)}
+  .bar{height:6px;background:#0e1320;border-radius:99px;margin-top:8px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;transition:width .4s}
+  .tile input{width:100%;margin-top:8px;background:#0e1320;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:6px 8px;font-size:13px;text-align:center}
+  /* schedule */
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}
+  th{color:var(--muted);font-size:12px;font-weight:600}
+  tr:last-child td{border-bottom:none}
+  .time{color:var(--gold2);font-weight:700;white-space:nowrap;direction:ltr;text-align:right}
+  .tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:11.5px;font-weight:700}
+  .tag.long{background:rgba(217,180,91,.15);color:var(--gold2);border:1px solid rgba(217,180,91,.35)}
+  .tag.short{background:rgba(106,169,255,.12);color:var(--blue);border:1px solid rgba(106,169,255,.3)}
+  .tag.plan{background:rgba(76,195,138,.12);color:var(--green);border:1px solid rgba(76,195,138,.3)}
+  /* checklists */
+  .check{list-style:none}
+  .check li{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer;user-select:none}
+  .check li:last-child{border-bottom:none}
+  .box{min-width:20px;height:20px;border:2px solid var(--muted);border-radius:6px;margin-top:4px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--bg);transition:all .15s}
+  .check li.done .box{background:var(--green);border-color:var(--green)}
+  .check li.done .box::after{content:"✓";color:#06110b;font-weight:900}
+  .check li.done span{color:var(--muted);text-decoration:line-through}
+  .prog{font-size:12px;color:var(--muted);margin-top:10px}
+  /* idea bank */
+  .idea{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+  .idea:last-child{border-bottom:none}
+  .idea p{font-size:14px}
+  .st{cursor:pointer;padding:3px 12px;border-radius:99px;font-size:11.5px;font-weight:700;white-space:nowrap;border:1px solid var(--line);background:var(--panel2);color:var(--muted)}
+  .st.s1{background:rgba(217,180,91,.15);color:var(--gold2);border-color:rgba(217,180,91,.35)}
+  .st.s2{background:rgba(106,169,255,.12);color:var(--blue);border-color:rgba(106,169,255,.3)}
+  .st.s3{background:rgba(76,195,138,.12);color:var(--green);border-color:rgba(76,195,138,.3)}
+  /* revenue */
+  .rev{display:flex;flex-direction:column;gap:12px}
+  .rline{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .rline .top{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+  .rline .top b{color:var(--gold2)}
+  .rline .d{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .rbar{height:8px;background:#0e1320;border-radius:99px;margin-top:8px;overflow:hidden}
+  .rbar i{display:block;height:100%;border-radius:99px}
+  .note{background:rgba(229,104,122,.08);border:1px solid rgba(229,104,122,.25);border-radius:12px;padding:14px;font-size:13.5px;margin-top:14px}
+  .note b{color:var(--red)}
+  .gold-note{background:rgba(217,180,91,.07);border:1px solid rgba(217,180,91,.25);border-radius:12px;padding:14px;font-size:13.5px}
+  .gold-note b{color:var(--gold2)}
+  .scripts .sc{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+  .sc .t1{font-weight:800;font-size:14.5px}
+  .sc .t2{font-size:12.5px;color:var(--muted);margin-top:3px}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
+  .btn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:inherit}
+  .btn:hover{color:var(--gold2);border-color:var(--gold)}
+  .hrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">Mark of Excellence</div>
+  <h1>غرفة عمليات الإمبراطورية الإعلامية</h1>
+  <div class="sub">قصص المال والأعمال · وثائقي عربي faceless · توقيت بغداد · V1.0</div>
+</header>
+
+<!-- KPI -->
+<section>
+  <div class="hrow">
+    <h2><span class="dot"></span>لوحة المؤشرات — هدف الشهر الأول</h2>
+    <button class="btn" onclick="toggleTarget()">تبديل الهدف: <span id="tgLabel">شهر 1</span></button>
+  </div>
+  <div class="hint">أدخل أرقامك الفعلية كل سبت من YouTube Analytics — الأشرطة تتحدث تلقائياً. (الأرقام تعيش في هذه الجلسة فقط: سجّلها في تقرير السبت)</div>
+  <div class="tiles" id="tiles"></div>
+</section>
+
+<!-- Schedule -->
+<section>
+  <h2><span class="dot"></span>جدول النشر الأسبوعي</h2>
+  <div class="hint">المساء 19:00–22:00 = ذروة الخليج ومصر. أعد الضبط بعد 4 أسابيع من البيانات الفعلية.</div>
+  <table>
+    <tr><th>اليوم</th><th>المحتوى</th><th>النوع</th><th>الوقت</th></tr>
+    <tr><td>الأحد</td><td>Short #1 — رفضوا شراء نتفلكس بـ 50 مليون</td><td><span class="tag short">Short</span></td><td class="time">19:00</td></tr>
+    <tr><td>الاثنين</td><td>فيديو نوكيا الطويل + Short مقتطف</td><td><span class="tag long">طويل + Short</span></td><td class="time">20:00 / 21:30</td></tr>
+    <tr><td>الثلاثاء</td><td>Short #3 — ورقة الـ 100 تريليون</td><td><span class="tag short">Short</span></td><td class="time">19:00</td></tr>
+    <tr><td>الأربعاء</td><td>Short #4 — لماذا الأغنياء لا يحتفظون بالكاش</td><td><span class="tag short">Short</span></td><td class="time">20:00</td></tr>
+    <tr><td>الخميس</td><td>فيديو طباعة النقود الطويل + Short مقتطف</td><td><span class="tag long">طويل + Short</span></td><td class="time">20:00 / 21:30</td></tr>
+    <tr><td>الجمعة</td><td>Short #5 — TSMC (أقوى خطاف، ذروة التصفح)</td><td><span class="tag short">Short ×2</span></td><td class="time">14:00 / 20:00</td></tr>
+    <tr><td>السبت</td><td>مراجعة الأداء + تخطيط الأسبوع القادم</td><td><span class="tag plan">تحليل</span></td><td class="time">—</td></tr>
+  </table>
+</section>
+
+<div class="grid g2">
+<!-- Pipeline -->
+<section>
+  <div class="hrow">
+    <h2><span class="dot"></span>خط إنتاج الفيديو الطويل</h2>
+    <button class="btn" onclick="resetList('pipe')">تصفير</button>
+  </div>
+  <div class="hint">6 محطات لكل فيديو — لا يُرفع فيديو قبل اكتمالها كلها.</div>
+  <ul class="check" id="pipe">
+    <li><span class="box"></span><span>الفكرة مُقيّمة: حجم اهتمام × قابلية بحث × استدامة</span></li>
+    <li><span class="box"></span><span>السكربت: بحث من 3 مصادر + قوس درامي + 1,100–1,400 كلمة</span></li>
+    <li><span class="box"></span><span>التعليق الصوتي بالصوت الثابت (هوية القناة)</span></li>
+    <li><span class="box"></span><span>الوسائط: مشهد جديد كل 3–5 ثوانٍ بأسلوب بصري موحّد</span></li>
+    <li><span class="box"></span><span>ثمبنيل: رمز واحد + 4 كلمات كحد أقصى</span></li>
+    <li><span class="box"></span><span>وصف 150+ كلمة + 3 وسوم + جدولة الوقت الصحيح</span></li>
+  </ul>
+  <div class="prog" id="pipe-prog"></div>
+</section>
+
+<!-- QC -->
+<section>
+  <div class="hrow">
+    <h2><span class="dot"></span>بوابة الجودة قبل النشر</h2>
+    <button class="btn" onclick="resetList('qc')">تصفير</button>
+  </div>
+  <div class="hint">هذه البوابة هي ما يفصلك عن مصير القنوات الـ 16 المحذوفة في يناير 2026.</div>
+  <ul class="check" id="qc">
+    <li><span class="box"></span><span>السكربت أصلي 100% — لا يمكن إعادة إنتاجه في ساعة</span></li>
+    <li><span class="box"></span><span>كل الأرقام التاريخية متحقق منها من مصادر موثوقة</span></li>
+    <li><span class="box"></span><span>لا ادعاءات مالية مضللة أو وعود أرباح</span></li>
+    <li><span class="box"></span><span>تفعيل إفصاح "altered or synthetic content" في Studio</span></li>
+    <li><span class="box"></span><span>العنوان مثير للفضول لكن بلا clickbait كاذب</span></li>
+    <li><span class="box"></span><span>Captions على كل المحتوى القصير + جملة تحويل واحدة في نهايته</span></li>
+  </ul>
+  <div class="prog" id="qc-prog"></div>
+</section>
+</div>
+
+<!-- Idea bank -->
+<section>
+  <h2><span class="dot"></span>بنك الأفكار — الدفعة الأولى</h2>
+  <div class="hint">اضغط على الحالة لتقليبها: في الانتظار ← جاهزة ← قيد الإنتاج ← منشورة. مرتبة حسب الفرصة.</div>
+  <div id="ideas"></div>
+  <div class="note" style="margin-top:14px"><b>قاعدة التحسين الذاتي:</b> موضوع يحقق retention أقل من 50% بعد فيديوهين → يُوقف نهائياً. فيديو يتجاوز المعدل بـ 50%+ → أنتج منه 3 فيديوهات مشتقة خلال أسبوعين.</div>
+</section>
+
+<!-- Revenue -->
+<section>
+  <h2><span class="dot"></span>خارطة الإيرادات 60 / 20 / 10 / 10</h2>
+  <div class="hint">YPP متاح في العراق وهو العمود الفقري. TikTok = توزيع ونمو فقط (Creator Rewards غير متاح في العراق).</div>
+  <div class="rev">
+    <div class="rline"><div class="top"><span>مشاهدات — YPP على الفيديو الطويل</span><b>60%</b></div><div class="d">البوابة: 1,000 مشترك + 4,000 ساعة — مستهدفة شهر 4–6. الطويل يدفع 20–100× ما تدفعه Shorts.</div><div class="rbar"><i style="width:60%;background:linear-gradient(90deg,var(--gold),var(--gold2))"></i></div></div>
+    <div class="rline"><div class="top"><span>عمولات — أدوات ومنصات مالية</span><b>20%</b></div><div class="d">تُفعّل بعد 5,000 مشترك — بإفصاح واضح وصلة مباشرة بالمحتوى.</div><div class="rbar"><i style="width:20%;background:var(--blue)"></i></div></div>
+    <div class="rline"><div class="top"><span>رعايات — brand-safe faceless</span><b>10%</b></div><div class="d">بعد 10,000 مشترك — القنوات الوثائقية مفضلة للرعاة.</div><div class="rbar"><i style="width:10%;background:var(--green)"></i></div></div>
+    <div class="rline"><div class="top"><span>منتجات رقمية — أدلة وملخصات</span><b>10%</b></div><div class="d">شهر 6+ — تُبنى على أكثر المواضيع طلباً في التعليقات.</div><div class="rbar"><i style="width:10%;background:var(--red)"></i></div></div>
+  </div>
+</section>
+
+<!-- Scripts ready -->
+<section class="scripts">
+  <h2><span class="dot"></span>ذخيرة الأسبوع الأول — جاهزة في المشروع</h2>
+  <div class="hint">السكربتات الكاملة محفوظة في مستند "سكربتات الأسبوع الأول" داخل مشروع media empire.</div>
+  <div class="sc"><div class="t1">🎬 طويل #1 — نوكيا: القرار الواحد الذي دمّرها</div><div class="t2">سكربت كامل ~9 دقائق · خطاف: "نوكيا صنعت الآيفون قبل آبل ورفضته" · ينشر الاثنين 20:00</div></div>
+  <div class="sc"><div class="t1">🎬 طويل #2 — لماذا لا تطبع الدول نقوداً بلا حدود؟</div><div class="t2">هيكل تفصيلي ~9 دقائق · خطاف زيمبابوي: 100 تريليون = بيضتان · ينشر الخميس 20:00</div></div>
+  <div class="sc"><div class="t1">⚡ 5 سكربتات Shorts كاملة (45–60 ثانية)</div><div class="t2">نتفلكس/بلوكباستر · نوكيا مقتطف · زيمبابوي · الأغنياء والكاش · TSMC — كل واحد ينتهي بجملة تحويل واحدة</div></div>
+  <div class="gold-note"><b>لماذا هذا النيتش يفوز:</b> المال والأعمال = أعلى RPM عربي ($10–$32 لكل ألف مشاهدة أمريكية/خليجية مقابل $2–$7 للترفيه). قناة 100 ألف مشاهدة شهرياً في المال ≈ $2,200 — نفس المشاهدات في الترفيه ≈ $400.</div>
+</section>
+
+<footer>Mark of Excellence · markofexcellence2022@gmail.com · مبني على بيانات سوق 2026 الفعلية — يُحدَّث كل سبت</footer>
+</div>
+
+<script>
+// ===== KPI tiles (in-memory only) =====
+var KPIS = [
+  {k:"فيديوهات طويلة", u:"", m1:8,  m3:24},
+  {k:"Shorts منشورة",  u:"", m1:20, m3:60},
+  {k:"Retention أول 30 ث", u:"%", m1:70, m3:75},
+  {k:"متوسط المشاهدة (دقائق)", u:"", m1:3, m3:4.5},
+  {k:"CTR", u:"%", m1:4, m3:6},
+  {k:"مشتركون", u:"", m1:500, m3:5000}
+];
+var target = "m1";
+var actuals = KPIS.map(function(){return 0});
+
+function renderTiles(){
+  var host = document.getElementById("tiles");
+  host.innerHTML = "";
+  KPIS.forEach(function(kpi, idx){
+    var goal = kpi[target];
+    var pct = Math.max(0, Math.min(100, goal ? (actuals[idx]/goal*100) : 0));
+    var tile = document.createElement("div");
+    tile.className = "tile";
+    tile.innerHTML =
+      '<div class="k">'+kpi.k+'</div>'+
+      '<div class="v">'+actuals[idx]+(kpi.u||"")+'</div>'+
+      '<div class="t">الهدف: '+goal+(kpi.u||"")+' · '+Math.round(pct)+'%</div>'+
+      '<div class="bar"><i style="width:'+pct+'%"></i></div>';
+    var inp = document.createElement("input");
+    inp.type = "number"; inp.min = "0"; inp.step = "any";
+    inp.placeholder = "الرقم الفعلي";
+    inp.value = actuals[idx] || "";
+    inp.addEventListener("input", function(){
+      actuals[idx] = parseFloat(this.value)||0;
+      tile.querySelector(".v").textContent = actuals[idx]+(kpi.u||"");
+      var p = Math.max(0, Math.min(100, goal ? (actuals[idx]/goal*100) : 0));
+      tile.querySelector(".t").textContent = "الهدف: "+goal+(kpi.u||"")+" · "+Math.round(p)+"%";
+      tile.querySelector(".bar i").style.width = p+"%";
+    });
+    tile.appendChild(inp);
+    host.appendChild(tile);
+  });
+}
+function toggleTarget(){
+  target = (target==="m1") ? "m3" : "m1";
+  document.getElementById("tgLabel").textContent = (target==="m1") ? "شهر 1" : "شهر 3";
+  renderTiles();
+}
+
+// ===== checklists =====
+function wireList(id){
+  var ul = document.getElementById(id);
+  Array.prototype.forEach.call(ul.querySelectorAll("li"), function(li){
+    li.addEventListener("click", function(){
+      li.classList.toggle("done");
+      updateProg(id);
+    });
+  });
+  updateProg(id);
+}
+function updateProg(id){
+  var ul = document.getElementById(id);
+  var all = ul.querySelectorAll("li").length;
+  var done = ul.querySelectorAll("li.done").length;
+  var el = document.getElementById(id+"-prog");
+  el.textContent = done+" / "+all+" مكتملة" + (done===all ? " — ✅ جاهز للانطلاق" : "");
+  el.style.color = (done===all) ? "var(--green)" : "var(--muted)";
+}
+function resetList(id){
+  Array.prototype.forEach.call(document.getElementById(id).querySelectorAll("li.done"), function(li){
+    li.classList.remove("done");
+  });
+  updateProg(id);
+}
+
+// ===== idea bank =====
+var STATES = ["في الانتظار","جاهزة","قيد الإنتاج","منشورة"];
+var CLS = ["","s1","s2","s3"];
+var IDEAS = [
+  {t:"كيف خسرت نوكيا كل شيء — القرار الواحد القاتل", s:2},
+  {t:"لماذا لا تطبع الدول النقود بلا حدود؟", s:2},
+  {t:"قصة أرامكو: أغلى شركة في التاريخ", s:1},
+  {t:"الرجل الذي رفض 5 مليارات: أكبر الصفقات المرفوضة", s:0},
+  {t:"لماذا تفلس البنوك؟ انهيار بنك في 10 دقائق", s:0},
+  {t:"إمبراطورية المراعي: ثروة من الصحراء", s:0},
+  {t:"صعود وسقوط جوجل بلس: حين تفشل أغنى شركة", s:0},
+  {t:"اقتصاد الظل في العالم العربي", s:0}
+];
+function renderIdeas(){
+  var host = document.getElementById("ideas");
+  host.innerHTML = "";
+  IDEAS.forEach(function(idea){
+    var row = document.createElement("div");
+    row.className = "idea";
+    var p = document.createElement("p"); p.textContent = idea.t;
+    var b = document.createElement("button");
+    b.className = "st "+CLS[idea.s];
+    b.textContent = STATES[idea.s];
+    b.addEventListener("click", function(){
+      idea.s = (idea.s+1)%4;
+      b.className = "st "+CLS[idea.s];
+      b.textContent = STATES[idea.s];
+    });
+    row.appendChild(p); row.appendChild(b);
+    host.appendChild(row);
+  });
+}
+
+renderTiles(); wireList("pipe"); wireList("qc"); renderIdeas();
+</script>
+</body>
+</html>
